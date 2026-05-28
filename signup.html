@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up | Print & Fold</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#2E1F3E,#5A3E78);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    margin:0;
+}
+.signup-box{
+    background:white;
+    width:400px;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 12px 40px rgba(0,0,0,0.25);
+}
+input, button{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    box-sizing:border-box;
+}
+button{
+    background:#D8B26E;
+    color:white;
+    border:none;
+    border-radius:10px;
+}
+#message,#strength{
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="signup-box">
+    <h2>Create Account ✨</h2>
+
+    <input type="text" id="signupUsername" placeholder="Enter Full Name">
+    <input type="password" id="signupPassword" placeholder="Minimum 8 characters" onkeyup="checkStrength()">
+    <div id="strength"></div>
+
+    <input type="password" id="confirmPassword" placeholder="Confirm Password">
+
+    <button type="button" onclick="signupUser()">Sign Up</button>
+
+    <p id="message"></p>
+
+    <a href="login.html">Already have an account? Login</a>
+</div>
+
+<script>
+function checkStrength() {
+    let pass = document.getElementById("signupPassword").value;
+    let strength = document.getElementById("strength");
+
+    if (pass.length < 6) {
+        strength.innerHTML = "Weak password";
+        strength.style.color = "red";
+    } else if (pass.length < 8) {
+        strength.innerHTML = "Medium strength";
+        strength.style.color = "orange";
+    } else {
+        strength.innerHTML = "Strong password";
+        strength.style.color = "green";
+    }
+}
+
+function signupUser() {
+    let user = document.getElementById("signupUsername").value.trim();
+    let pass = document.getElementById("signupPassword").value.trim();
+    let confirm = document.getElementById("confirmPassword").value.trim();
+    let msg = document.getElementById("message");
+
+    if (user === "" || pass === "" || confirm === "") {
+        msg.innerHTML = "⚠ All fields are required";
+        msg.style.color = "red";
+        return;
+    }
+
+    if (pass !== confirm) {
+        msg.innerHTML = "⚠ Passwords do not match";
+        msg.style.color = "red";
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("usersDB")) || {};
+    users[user] = pass;
+    localStorage.setItem("usersDB", JSON.stringify(users));
+
+    msg.innerHTML = "✅ Signup successful!";
+    msg.style.color = "green";
+
+    setTimeout(() => {
+        window.location.href = "login.html";
+    }, 1500);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Print & Fold – Stationery Supplies</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Abril+Fatface&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📎</text></svg>">
+</head>
+<body>
+<script src="script.js"></script>
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">P&F</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <span class="logo-icon">✦</span>
+    <span class="logo-text">Print <em>&</em> Fold</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#categories">Shop</a></li>
+    <li><a href="#featured">Featured</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <span id="welcomeUser" style="color:white; margin-right:15px; font-weight:bold;"></span>
+
+    <a href="#" id="loginBtn" class="btn-primary" onclick="goToLogin(event)">
+        Login
+    </a>
+<button id="logoutBtn" class="btn-primary" onclick="logoutUser()" style="display:none;">
+    Logout
+</button>
+    <button class="cart-btn">🛒</button>
+</div>
+</nav>
+
+<!-- SEARCH BAR -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search notebooks, pens, planners…" oninput="liveSearch(this.value)"/>
+    <button onclick="toggleSearch()">✕</button>
+  </div>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-stamp">EST. 2019</div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Your Stationery Destination</p>
+    <h1 class="hero-title">
+      Where Ideas<br/>
+      <em>Come to Life</em><br/>
+      on Paper.
+    </h1>
+    <p class="hero-sub">Premium notebooks, pens, planners & art supplies — curated for writers, dreamers and creators.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="scrollToSection('categories')">
+    Shop Now
+</button>
+
+<button class="btn-ghost" onclick="scrollToSection('featured')">
+    View Bestsellers
+</button>
+    </div>
+
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card card-1">
+      <div class="card-emoji">📔</div>
+      <p>Leather Journals</p>
+      <span>From ₹299</span>
+    </div>
+    <div class="hero-card card-2">
+      <div class="card-emoji">🖊️</div>
+      <p>Fountain Pens</p>
+      <span>From ₹149</span>
+    </div>
+    <div class="hero-card card-3">
+      <div class="card-emoji">📅</div>
+      <p>2026 Planners</p>
+      <span>From ₹199</span>
+    </div>
+    <div class="float-tag tag-1">✨ New Arrivals</div>
+    <div class="float-tag tag-2">🔥 Bestseller</div>
+  </div>
+</section>
+
+<!-- MARQUEE TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>Free Shipping on orders above ₹499</span>
+    <span>✦</span>
+    <span>Handpicked Premium Stationery</span>
+    <span>✦</span>
+    <span>10% Off on First Order – Use FOLD10</span>
+    <span>✦</span>
+    <span>Free Shipping on orders above ₹499</span>
+    <span>✦</span>
+    <span>New Arrivals Every Friday</span>
+    <span>✦</span>
+    <span>Handpicked Premium Stationery</span>
+    <span>✦</span>
+    <span>10% Off on First Order – Use FOLD10</span>
+    <span>✦</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-header">
+    <p class="section-label">Browse By</p>
+    <h2>Our Collections</h2>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card" data-cat="notebooks" onclick="filterProducts('notebooks')">
+      <div class="cat-icon">📓</div>
+      <h3>Notebooks & Journals</h3>
+      <p>Dot grid, ruled, blank & specialty journals</p>
+      <span class="cat-count">48 items</span>
+    </div>
+    <div class="cat-card" onclick="filterProducts('pens')">
+      <div class="cat-icon">🖊️</div>
+      <h3>Pens & Markers</h3>
+      <p>Ballpoint, gel, fountain & brush pens</p>
+      <span class="cat-count">64 items</span>
+    </div>
+    <div class="cat-card" onclick="filterProducts('planners')">
+      <div class="cat-icon">📅</div>
+      <h3>Planners & Organizers</h3>
+      <p>Daily, weekly & monthly planners</p>
+      <span class="cat-count">32 items</span>
+    </div>
+    <div class="cat-card" onclick="filterProducts('art')">
+      <div class="cat-icon">🎨</div>
+      <h3>Art Supplies</h3>
+      <p>Watercolours, sketchbooks & brushes</p>
+      <span class="cat-count">56 items</span>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured" id="featured">
+  <div class="section-header">
+    <p class="section-label">Handpicked For You</p>
+    <h2>Bestsellers</h2>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('notebooks', this)">Notebooks</button>
+    <button class="filter-btn" onclick="filterProducts('pens', this)">Pens</button>
+    <button class="filter-btn" onclick="filterProducts('planners', this)">Planners</button>
+    <button class="filter-btn" onclick="filterProducts('art', this)">Art</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+    <!-- Injected by JS -->
+  </div>
+
+  <div class="load-more-wrap">
+    <button class="btn-outline" onclick="loadMore()">Load More Products</button>
+  </div>
+</section>
+
+<!-- BANNER STRIP -->
+<section class="mid-banner">
+  <div class="mid-banner-inner">
+    <div class="mid-banner-text">
+      <p class="mb-label">Limited Offer</p>
+      <h2>Get 10% off your first order</h2>
+      <p class="mb-sub">Use code <strong>FOLD10</strong> at checkout. Valid on all items over ₹299.</p>
+      <a href="#featured" class="btn-primary">Claim Offer</a>
+    </div>
+    <div class="mid-banner-visual">
+      <div class="promo-card">
+        <span class="promo-big">10%</span>
+        <span class="promo-off">OFF</span>
+        <span class="promo-code">FOLD10</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header">
+    <p class="section-label">What Customers Say</p>
+    <h2>Loved by Writers & Creators</h2>
+  </div>
+  <div class="testimonials-slider" id="testimonialsSlider">
+    <div class="testi-card active">
+      <div class="testi-stars">★★★★★</div>
+      <p>"The leather journal I ordered is absolutely beautiful. The paper quality is exceptional — my fountain pen glides on it without any bleed-through. Will definitely order again!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AK</div>
+        <div>
+          <strong>Aarav Kumar</strong>
+          <span>Delhi</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p>"Print & Fold has completely transformed my study setup. The stationery is premium yet affordable. The packaging was gorgeous and delivery was super fast!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">PS</div>
+        <div>
+          <strong>Priya Sharma</strong>
+          <span>Mumbai</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★☆</div>
+      <p>"Amazing collection of art supplies. The watercolour set I got is professional quality. Love the brand. My only wish is for more colour options in planners."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">RV</div>
+        <div>
+          <strong>Rahul Verma</strong>
+          <span>Bangalore</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p>"Ordered a gift set for my friend and she absolutely loved it! Beautiful packaging, premium products and quick delivery. Print & Fold is now my go-to for all gifting needs."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">NS</div>
+        <div>
+          <strong>Nisha Singh</strong>
+          <span>Ludhiana</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="testi-dots" id="testiDots"></div>
+</section>
+
+<!-- WHY US -->
+<section class="why-us">
+  <div class="section-header">
+    <p class="section-label">Our Promise</p>
+    <h2>Why Print & Fold?</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🚚</div>
+      <h3>Fast Delivery</h3>
+      <p>Pan-India delivery within 3–5 business days. Express delivery available in major cities.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💎</div>
+      <h3>Premium Quality</h3>
+      <p>Every product is carefully curated. We stock only the best — quality guaranteed or money back.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌿</div>
+      <h3>Eco-Conscious</h3>
+      <p>We use recycled packaging. Many of our notebooks use FSC-certified sustainable paper.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🎁</div>
+      <h3>Gift Wrapping</h3>
+      <p>Complimentary gift wrapping on all orders. Add a personalised message for free.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💬</div>
+      <h3>24/7 Support</h3>
+      <p>Our customer support team is always here to help via chat, email or phone.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔄</div>
+      <h3>Easy Returns</h3>
+      <p>Not satisfied? Return within 15 days. No questions asked. Full refund guaranteed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <p class="section-label">Stay in the Loop</p>
+    <h2>Join the Stationery Club</h2>
+    <p class="nl-sub">Get exclusive deals, new arrivals and stationery inspiration straight to your inbox.</p>
+    <form class="nl-form" onsubmit="subscribeNewsletter(event)">
+      <input type="email" id="nlEmail" placeholder="Enter your email address" required/>
+      <button type="submit" class="btn-primary">Subscribe</button>
+    </form>
+    <p class="nl-note">No spam, unsubscribe anytime. 📬</p>
+    <div class="nl-success" id="nlSuccess">🎉 You're in! Check your inbox for a welcome gift.</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-text">
+    <p class="section-label">Our Story</p>
+    <h2>Crafted with <em>Love</em> for Paper</h2>
+    <p>Print & Fold was born in 2019 from a simple belief: beautiful stationery inspires beautiful ideas. Started in a small studio in Ludhiana, Punjab, we've grown into one of India's most loved online stationery stores.</p>
+    <p>We work directly with artisan makers and established brands to bring you a curated selection of the finest pens, notebooks, planners and art supplies — at prices that make creativity accessible to everyone.</p>
+    <div class="about-badges">
+      <span>🏅 ISO Certified</span>
+      <span>🌿 Eco-Friendly Packaging</span>
+      <span>🇮🇳 Made in India Collection</span>
+    </div>
+  </div>
+  <div class="about-visual">
+    <div class="about-box box-1">
+      <span class="box-num">5+</span>
+      <span class="box-label">Years in Business</span>
+    </div>
+    <div class="about-box box-2">
+      <span class="box-num">30+</span>
+      <span class="box-label">Cities Served</span>
+    </div>
+    <div class="about-box box-3">
+      <span class="box-num">8.5K</span>
+      <span class="box-label">Happy Customers</span>
+    </div>
+    <div class="about-box box-4">
+      <span class="box-num">4.8★</span>
+      <span class="box-label">Average Rating</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-header">
+    <p class="section-label">Get in Touch</p>
+    <h2>We'd Love to Hear From You</h2>
+  </div>
+  <div class="contact-layout">
+    <div class="contact-info">
+      <div class="contact-item">
+        <span class="ci-icon">📍</span>
+        <div>
+          <strong>Address</strong>
+          <p>42, Majitha Road, Amritsar – 143001, Punjab, India</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="ci-icon">📞</span>
+        <div>
+          <strong>Phone</strong>
+          <p>+91 98765 43210</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="ci-icon">📧</span>
+        <div>
+          <strong>Email</strong>
+          <p>gurarpans1780@gmail.com</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="ci-icon">🕐</span>
+        <div>
+          <strong>Business Hours</strong>
+          <p>Mon–Sat: 10 AM – 7 PM</p>
+        </div>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="submitContact(event)">
+      <div class="form-row">
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+      </div>
+      <input type="text" placeholder="Subject" required />
+      <textarea placeholder="Your Message…" rows="5" required></textarea>
+      <button type="submit" class="btn-primary">Send Message ✦</button>
+      <div class="form-success" id="contactSuccess">✅ Message sent! We'll reply within 24 hours.</div>
+    </form>
+  </div>
+</section>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Your Cart 🛒</h3>
+    <button onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="empty-cart">
+      <span>🛒</span>
+      <p>Your cart is empty</p>
+      <a href="#featured" onclick="toggleCart()" class="btn-primary">Start Shopping</a>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total:</span>
+      <strong id="cartTotal">₹0</strong>
+    </div>
+    <button class="btn-primary full-width" onclick="checkout()">Proceed to Checkout →</button>
+    <button class="btn-ghost full-width" onclick="clearCart()">Clear Cart</button>
+  </div>
+</aside>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">✦ Print & Fold</div>
+      <p>Premium stationery curated for creators, writers and dreamers. Based in Ludhiana, shipping Pan-India.</p>
+      <div class="social-links">
+        <a href="#" title="Instagram">📸</a>
+        <a href="#" title="Facebook">📘</a>
+        <a href="#" title="Pinterest">📌</a>
+        <a href="#" title="YouTube">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#categories">Shop</a></li>
+        <li><a href="#featured">Bestsellers</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="#">Notebooks & Journals</a></li>
+        <li><a href="#">Pens & Markers</a></li>
+        <li><a href="#">Planners</a></li>
+        <li><a href="#">Art Supplies</a></li>
+        <li><a href="#">Gift Sets</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Return Policy</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Print & Fold – Stationery Supplies. All Rights Reserved.</p>
+    <p>Hosted on <strong>Amazon AWS</strong> ☁️ | Designed with ❤️ in India</p>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script src="js/main.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    let user = localStorage.getItem("loggedInUser");
+
+    let welcome = document.getElementById("welcomeUser");
+    let loginBtn = document.getElementById("loginBtn");
+    let logoutBtn = document.getElementById("logoutBtn");
+
+    if (user) {
+        welcome.innerText = "Welcome, " + user;
+        loginBtn.style.display = "none";
+        logoutBtn.style.display = "inline-block";
+    } else {
+        welcome.innerText = "";
+        loginBtn.style.display = "inline-block";
+        logoutBtn.style.display = "none";
+    }
+});
+</script>
+<script>
+function logoutUser() {
+    localStorage.removeItem("loggedInUser");
+    window.location.reload();
+}
+</script>
+</body>
+</html>
